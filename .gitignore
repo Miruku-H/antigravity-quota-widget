@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Local Secrets & Deployment Configs (never commit!)
+worker/wrangler.toml
+worker/.wrangler/
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# Runtime & Debug Logs
+*.log
+*.log.*
+*.tmp
+*.bak
+desktop/worker_debug.log*
+
+# Internal Agent / IDE Metadata
+.agents/
+.vscode/
+.idea/
+
+# Operating System Files
+.DS_Store
+Thumbs.db

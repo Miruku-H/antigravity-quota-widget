@@ -1,0 +1,29 @@
+{
+  "name": "antigravity-quota-widget",
+  "version": "2.0.0",
+  "description": "Self-hosted, multi-pool quota monitor for Google AntiGravity (Gemini & Claude/GPT pools) with cross-platform CDP daemon, Cloudflare Worker KV relay, iOS Scriptable widgets (1x4 & 1x2), and Android KWGT formulas.",
+  "main": "desktop/sync_worker.js",
+  "scripts": {
+    "test": "node test/runner.js",
+    "probe:dry-run": "node desktop/sync_worker.js --dry-run"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Miruku-H/antigravity-quota-widget.git"
+  },
+  "keywords": [
+    "antigravity",
+    "gemini",
+    "claude",
+    "quota-monitor",
+    "scriptable",
+    "ios-widget",
+    "kwgt",
+    "cloudflare-workers"
+  ],
+  "author": "miruku-H",
+  "license": "MIT"
+}

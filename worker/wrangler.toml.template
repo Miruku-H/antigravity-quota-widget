@@ -1,0 +1,27 @@
+# ==============================================================================
+# Cloudflare Worker Configuration Template
+# AntiGravity Quota Monitor (v2.0)
+# ==============================================================================
+# Deployment Steps (run from inside the worker/ directory):
+# 1. Copy this file to wrangler.toml (wrangler.toml is gitignored):
+#      cp wrangler.toml.template wrangler.toml
+# 2. Create your Cloudflare KV namespace:
+#      npx wrangler kv namespace create ANTIGRAVITY_QUOTA_KV
+# 3. Paste the returned KV id into <YOUR_KV_NAMESPACE_ID> below.
+# 4. Deploy the Worker first (POST /update is fail-closed until SYNC_SECRET is set):
+#      npx wrangler deploy
+# 5. Store your sync secret safely via Wrangler Secret:
+#      npx wrangler secret put SYNC_SECRET
+# ==============================================================================
+
+name = "antigravity-quota"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "ANTIGRAVITY_QUOTA_KV"
+id = "<YOUR_KV_NAMESPACE_ID>"
+
+# Recommended: upload SYNC_SECRET with `npx wrangler secret put SYNC_SECRET`
+# For local `wrangler dev` testing, put SYNC_SECRET in `.dev.vars` (gitignored):
+# SYNC_SECRET = "<YOUR_SECRET_TOKEN>"
