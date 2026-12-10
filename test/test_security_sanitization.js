@@ -170,7 +170,7 @@ function runSecuritySanitizationTests() {
     const prompt = fs.readFileSync(path.join(rootDir, 'DEPLOY_PROMPT.md'), 'utf8');
 
     assert.strictEqual(pkg.author, 'miruku-H');
-    assert.strictEqual(pkg.version, '2.0.0');
+    assert.strictEqual(pkg.version, '2.0.1');
     assert.ok(readme.includes('miruku-H'));
     assert.ok(prompt.includes('miruku-H'));
     assert.ok(readme.includes('https://apps.apple.com/app/scriptable/id1405459188'));
