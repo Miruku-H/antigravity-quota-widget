@@ -228,6 +228,12 @@ async function runWorkerDesktopTests() {
     assert.strictEqual(stdout, '');
   });
 
+  test('Desktop Quota Freshness: CDP probe forces LS quota refresh (Antigravity 2.39+ caches summaries)', () => {
+    const src = fs.readFileSync(desktopScriptPath, 'utf8');
+    assert.ok(src.includes('JSON.stringify({ forceRefresh: true })'), 'RetrieveUserQuotaSummary must request forceRefresh');
+    assert.ok(src.includes('JSON.stringify({})'), 'must fall back to cached summary when forced refresh is rejected');
+  });
+
   test('Desktop Architecture: start_silent.vbs resolves relative path and runs hidden', () => {
     assert.ok(fs.existsSync(vbsPath));
     const content = fs.readFileSync(vbsPath, 'utf8');

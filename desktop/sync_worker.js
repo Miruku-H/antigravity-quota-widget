@@ -235,15 +235,28 @@ function evaluateQuotaOnTarget(wsUrl, timeoutMs = CDP_TIMEOUT_MS) {
           expression: `(async () => {
             const token = window.__APP_CONFIG__?.csrfToken || window.__realHeaders?.['x-codeium-csrf-token'];
             if (!token) return null;
-            const resp = await fetch('/exa.language_server_pb.LanguageServerService/RetrieveUserQuotaSummary', {
+            // Antigravity 2.39+ caches the quota summary in the language server and only
+            // refetches upstream on forceRefresh; fall back to the cached copy if rejected.
+            let resp = await fetch('/exa.language_server_pb.LanguageServerService/RetrieveUserQuotaSummary', {
               method: 'POST',
               headers: {
                 'content-type': 'application/json',
                 'connect-protocol-version': '1',
                 'x-codeium-csrf-token': token
               },
-              body: JSON.stringify({})
+              body: JSON.stringify({ forceRefresh: true })
             });
+            if (!resp.ok) {
+              resp = await fetch('/exa.language_server_pb.LanguageServerService/RetrieveUserQuotaSummary', {
+                method: 'POST',
+                headers: {
+                  'content-type': 'application/json',
+                  'connect-protocol-version': '1',
+                  'x-codeium-csrf-token': token
+                },
+                body: JSON.stringify({})
+              });
+            }
             if (!resp.ok) return null;
             return await resp.json();
           })()`,
